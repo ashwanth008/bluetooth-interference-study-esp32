@@ -8,7 +8,7 @@ This repository documents the interface I designed, the communication protocols 
 
 ## Code
 
-[Open the Arduino sketch](firmware/ESP32_OLED_Menu/ESP32_OLED_Menu.ino) · [Wiring and setup](firmware/ESP32_OLED_Menu/README.md)
+[Open the Arduino sketch](firmware/esp32-code/esp32-code.ino) · [Wiring and setup](firmware/esp32-code/README.md)
 
 The standalone demo uses a 128 × 64 SSD1306 OLED and three buttons. Use UP and DOWN to scroll through **OLED settings**, **Button pins** and **About**. SELECT opens a page or returns to the menu. The displayed values describe the configuration. The demo does not measure Bluetooth activity.
 
@@ -42,4 +42,4 @@ My project notes contain no recorded packet counts, latency measurements or cont
 - [Interface design and lessons learned](docs/interface.md)
 - [Observation worksheet for passive testing](docs/observations.md)
 
-This repository includes the display and button interface only. Radio firmware and interference-generation procedures are excluded.
+The linked `esp32-code` sketch is a standalone display and button demo. It does not use radio hardware.
