@@ -6,7 +6,15 @@ I started this project with a question about Bluetooth interference. Building th
 
 This repository documents the interface I designed, the communication protocols I worked with, and the limits of what I could conclude from the display.
 
-## What I built
+## Code
+
+[Open the Arduino sketch](firmware/ESP32_OLED_Menu/ESP32_OLED_Menu.ino) · [Wiring and setup](firmware/ESP32_OLED_Menu/README.md)
+
+The standalone demo uses a 128 × 64 SSD1306 OLED and three buttons. Use UP and DOWN to scroll through **OLED settings**, **Button pins** and **About**. SELECT opens a page or returns to the menu. The displayed values describe the configuration. The demo does not measure Bluetooth activity.
+
+**Test status** — Menu navigation and debounce logic passed a host-side simulation. An ESP32 build and physical hardware test are still pending.
+
+## Original prototype
 
 | Part | Role in the project | What I practised |
 | --- | --- | --- |
@@ -19,7 +27,7 @@ This repository documents the interface I designed, the communication protocols 
 
 **One press, one selection.** A mechanical button can briefly switch between open and closed contacts during a single press. My code includes debouncing to keep those transitions from turning into extra menu actions.
 
-**Useful feedback on a small screen.** I separated menu navigation from status messages. The diagnostic screen includes a failure message that prompts a wiring check. That message describes a possible program state. Its presence in the code does not establish that a physical test failed.
+**Useful feedback on a small screen.** I separated menu navigation from status messages. The original diagnostic screen included a failure message that prompts a wiring check. That message describes a possible program state. Its presence in the code does not establish that a physical test failed.
 
 **Knowing what a test proves.** A responsive screen tells me the interface is running. A successful peripheral check provides evidence about local communication. Neither tells me whether another device received its Bluetooth data.
 
@@ -34,4 +42,4 @@ My project notes contain no recorded packet counts, latency measurements or cont
 - [Interface design and lessons learned](docs/interface.md)
 - [Observation worksheet for passive testing](docs/observations.md)
 
-This is a documentation-only portfolio project. It includes no radio firmware, wiring instructions or interference-generation procedures.
+This repository includes the display and button interface only. Radio firmware and interference-generation procedures are excluded.
